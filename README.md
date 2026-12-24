@@ -5,7 +5,6 @@ Live site: https://ahnaf-sahriar.github.io
 A personal portfolio built around an interactive 3D map of Sylhet Division, Bangladesh. The terrain is drawn in the browser from real elevation, surface temperature, tree canopy and land cover data.
 
 - `index.html`: main portfolio
-- `academic.html`: plain academic profile
 - `assets/terrain.js`: the 3D map
 
 ## Run it locally
