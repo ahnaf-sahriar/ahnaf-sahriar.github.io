@@ -6,6 +6,7 @@ A personal portfolio built around an interactive 3D map of Sylhet Division, Bang
 
 - `index.html`: main portfolio
 - `assets/terrain.js`: the 3D map
+- `assets/sections.js`: the other interactive sections
 
 ## Run it locally
 
@@ -22,7 +23,8 @@ Then open http://localhost:8765. The 3D map does not load if the file is opened 
 - Land cover: Google Dynamic World V1 (CC BY 4.0), produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute
 - Satellite image: contains modified Copernicus Sentinel-2 data, 2025 and 2026
 - Tree canopy: Meta and World Resources Institute canopy height map
+- Road map of Cox's Bazar: © OpenStreetMap contributors, Open Database License (ODbL)
 - Boundaries: Bangladesh Bureau of Statistics administrative boundaries, 2020
 - 3D rendering: Three.js (MIT licence)
 
-Text, images and design are by Ahnaf Sahriar. Please ask before reusing them.
+Text, photos and design are by or belong to Ahnaf Sahriar. Please ask before reusing them.

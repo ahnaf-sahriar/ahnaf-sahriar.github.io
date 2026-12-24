@@ -238,6 +238,294 @@ footer{background:var(--forest);color:#d3e0d9;font-size:14px;padding-bottom:32px
   .acts{margin-top:20px}
 }
 @media print{.stage3{position:static;height:auto}.stage3 canvas,.split,.tags3,.tip,.panel{display:none!important}.poster{position:static;opacity:1!important;width:60%}.chaps{margin:0}.chap{min-height:0!important;padding:12px 0}.story,.story *{background:none;color:#000!important}}
+/* experience */
+#experience{background:radial-gradient(ellipse 70% 60% at 72% 48%,#22392d,var(--night) 78%) var(--night);color:#fff;overflow:clip}
+#experience :focus-visible{outline-color:var(--glow)}
+.ex-lead{margin-top:16px;font-size:18px;color:#dfe9e3;max-width:58ch}
+.ex-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-top:clamp(28px,3vw,44px);align-items:start}
+.ex-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #3a5246}
+.ex-tabs button{font:600 18px/1.15 var(--title);text-align:left;color:#b9c9c0;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 8px 12px 0;min-height:60px;cursor:pointer}
+.ex-tabs button span{display:block;font:400 13px/1.4 var(--body);color:#a9bcb1;margin-top:3px}
+.ex-tabs button:hover{color:#fff}
+.ex-tabs button[aria-selected=true]{color:#fff;border-color:var(--glow)}
+.ex-panel{padding-top:24px}
+.ex-panel h3{font-size:28px}
+.ex-panel p,.ex-panel ul{margin-top:12px;color:#dfe9e3}
+.ex-panel .ex-when{font-size:15px;color:#a9bcb1;margin-top:8px}
+.ex-panel ul{padding-left:18px}
+.ex-panel li+li{margin-top:7px}
+.ex-link,.ex-src a{color:var(--glow)}
+.ex-link:hover,.ex-src a:hover{color:#fff}
+.ex-demo h3{font-size:28px}
+.ex-how{margin-top:8px;color:#dfe9e3;max-width:60ch}
+.ex-stage{position:relative;height:clamp(380px,60vh,600px);margin:10px calc(-1*max((100vw - 1240px)/2 + 48px,clamp(16px,4vw,48px))) 0 -40px;overflow:hidden}
+.ex-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+.ex-stage canvas:focus-visible{outline-offset:-4px}
+.ex-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ex-labels span{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1 var(--title);padding:6px 9px;background:#fff;color:var(--ink)}
+.ex-labels .ex-sea{background:none;color:#8fb4c9;font-weight:500;font-size:17px;padding:0}
+.ex-labels .ex-gap{background:#b8432f;color:#fff}
+.ex-read{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:14px}
+.ex-num{border-left:3px solid #3a5246;padding-left:12px;color:#a9bcb1}
+.ex-num b{display:block;font:600 34px/1.05 var(--title);color:inherit}
+.ex-num span{font-size:14px}
+.ex-num.ex-on{color:#fff;border-color:var(--glow)}
+.ex-say{margin-top:12px;color:#dfe9e3;min-height:3.2em;max-width:62ch}
+.ex-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ex-bar button{font:600 15px var(--body);min-height:46px;padding:0 18px;background:none;border:1.5px solid #8fa79a;color:#fff;cursor:pointer}
+.ex-bar .ex-main{background:var(--glow);border-color:var(--glow);color:#1d1306}
+.ex-bar button:hover:not(:disabled){background:#fff;border-color:#fff;color:var(--ink)}
+.ex-bar button:disabled{opacity:.45;cursor:default}
+#experience .ex-src{margin-top:16px;color:#a9bcb1;max-width:72ch}
+@media(max-width:1000px){
+  .ex-grid{grid-template-columns:minmax(0,1fr)}
+  .ex-stage{margin-inline:calc(-1*clamp(16px,4vw,48px));height:clamp(340px,56vw,480px)}
+}
+@media(max-width:600px){
+  .ex-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-num b{font-size:28px}
+  .ex-read{gap:10px 24px}
+  .ex-bar button{flex:1 1 auto}
+}
+@media print{#experience,#experience *{background:none;color:#000!important}.ex-demo,.ex-tabs{display:none!important}.ex-panel[hidden]{display:block!important}}
+
+.ex-view h3{font-size:28px}
+.ex-maps{display:flex;gap:3px;height:clamp(300px,34vw,460px);margin-top:18px}
+.ex-maps button{position:relative;flex:1 1 0;overflow:hidden;padding:0;border:0;background:#22392d;cursor:pointer;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1)}
+.ex-maps button[aria-pressed=true]{flex-grow:3.6}
+.ex-maps img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+.ex-maps span{position:absolute;left:0;bottom:0;padding:7px 12px;background:var(--night);color:#fff;font:600 15px/1.2 var(--title);text-align:left}
+.ex-maps button:focus-visible{outline-offset:-4px}
+.ex-photo{margin:18px 0 0}
+.ex-photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ex-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.ex-shots button{padding:0;border:0;background:none;cursor:pointer}
+.ex-shots img{width:100%;height:auto;opacity:.6;transition:opacity .2s}
+.ex-shots button:hover img,.ex-shots button[aria-pressed=true] img{opacity:1}
+.ex-shots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--glow)}
+.ex-kbox{margin-top:18px;border:1px solid #3a5246;padding:clamp(18px,2.4vw,30px);min-height:400px}
+.ex-kstep{color:#a9bcb1;font-size:15px}
+.ex-kq{font:600 26px/1.2 var(--title);margin-top:4px}
+.ex-kopt{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.ex-kopt button{display:flex;flex-direction:column;gap:12px;font:500 16px/1.4 var(--body);text-align:left;color:#fff;background:#1a2e24;border:1.5px solid #3a5246;padding:14px;cursor:pointer}
+.ex-kopt button:hover{border-color:var(--glow)}
+.ex-kopt svg{width:100%;height:170px}
+.ex-kopt .ex-kend{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.ex-kend svg{height:220px}
+.ex-kend i{color:#a9bcb1}
+.ex-kend b{display:block;font:600 34px/1.1 var(--title)}
+.ex-kend p{margin-top:10px;color:#dfe9e3}
+@media(max-width:600px){.ex-maps button[aria-pressed=true]{flex-grow:2.2}.ex-maps span{padding:6px 8px;font-size:14px}.ex-kopt svg{height:120px}.ex-kopt button{padding:10px;font-size:15px}.ex-kbox{min-height:360px}.ex-kopt .ex-kend{grid-template-columns:minmax(0,1fr)}.ex-kend svg{height:150px}}
+
+.ex-herb{display:flex;gap:10px;margin-top:18px;align-items:flex-start}
+.ex-herb figure{margin:0;min-width:0}
+.ex-herb img{width:100%;height:auto}
+.ex-herb figcaption{margin-top:8px;font-size:15px;line-height:1.4;color:#dfe9e3}
+.ex-view .ex-h2{margin-top:36px}
+@media(max-width:600px){.ex-herb{flex-direction:column;gap:18px}.ex-herb figure{flex:none!important;width:100%}}
+/* training gallery */
+#training{background:radial-gradient(ellipse 70% 45% at 50% 38%,#2a4436,var(--night) 78%);color:#fff;overflow:hidden;overflow:clip}
+#training :focus-visible{outline-color:var(--glow)}
+.tr-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px clamp(20px,5vw,72px);align-items:end}
+.tr-head p{color:#dfe9e3;font-size:18px;max-width:56ch}
+.tr-gal{margin-top:clamp(20px,3vw,40px);--w:min(600px,74vw)}
+.tr-stage{display:flex;gap:16px;overflow-x:auto;padding:0 clamp(16px,4vw,48px)}
+.tr-fig{margin:0;flex:0 0 var(--w);width:var(--w)}
+.tr-fig button{position:relative;display:block;width:100%;padding:0;border:0;background:#1a2a21;cursor:pointer;aspect-ratio:4/3;overflow:hidden}
+.tr-fig img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.tr-fig figcaption{padding:14px 0;font-size:16px;color:#dfe9e3;text-align:center;text-wrap:balance}
+.tr-on .tr-stage{display:block;position:relative;overflow:visible;padding:0;height:calc(var(--w)*.75 + 70px);perspective:1300px;touch-action:pan-y;cursor:grab}
+.tr-on .tr-stage.tr-drag{cursor:grabbing}
+.tr-on .tr-fig{position:absolute;left:50%;top:0;margin-left:calc(var(--w)/-2);will-change:transform}
+.tr-on .tr-fig button{box-shadow:0 26px 50px #0009}
+.tr-on .tr-drag button{cursor:grabbing}
+.tr-on .tr-fig button::after{content:"";position:absolute;inset:0;background:var(--night);opacity:var(--dim,0);pointer-events:none}
+.tr-on .tr-fig figcaption{opacity:var(--cap,1)}
+.tr-ctl{display:flex;justify-content:center;align-items:center;gap:14px}
+.tr-gal:not(.tr-on) .tr-ctl{display:none}
+.tr-arrow{width:48px;height:48px;display:grid;place-items:center;background:none;color:#fff;border:1.5px solid #6d877a;cursor:pointer}
+.tr-arrow:hover:not(:disabled){background:#fff;color:var(--ink);border-color:#fff}
+.tr-arrow:disabled{opacity:.35;cursor:default}
+.tr-dots{display:flex}
+.tr-dots button{width:30px;height:44px;padding:0;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.tr-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#6d877a;transition:background .2s,transform .2s}
+.tr-dots button[aria-current]::before{background:var(--glow);transform:scale(1.3)}
+.tr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tr-people{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,80px);padding-top:clamp(32px,4vw,56px);border-top:1px solid #33493d}
+.tr-steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #6d877a}
+.tr-steps button{font:600 15px/1.2 var(--body);min-height:48px;padding:6px 8px;background:none;color:#dfe9e3;border:0;cursor:pointer}
+.tr-steps button+button{border-left:1px solid #6d877a}
+.tr-steps button:hover{background:#24382e}
+.tr-steps button[aria-pressed=true]{background:var(--glow);color:#1d1306}
+.tr-say{margin-top:24px}
+.tr-say.tr-one{min-height:150px}
+.tr-say div+div{margin-top:20px}
+.tr-say.tr-one div{margin:0}
+.tr-say h3{font-size:clamp(24px,2.6vw,32px)}
+.tr-say p{margin-top:10px;color:#dfe9e3;max-width:52ch}
+.tr-field{position:relative;height:300px}
+.tr-field:empty{display:none}
+.tr-field i{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#dfe9e3;transition:transform .9s cubic-bezier(.3,.7,.2,1),background .5s,opacity .5s}
+.tr-field i.tr-hot{background:var(--glow)}
+.tr-field i.tr-cold{opacity:.3}
+#training .tr-note{color:#a9bcb1;margin-top:20px}
+html:not(.js) .tr-steps,html:not(.js) .tr-note{display:none}
+.tr-dlg{margin:auto;padding:0;border:0;background:var(--night);color:#fff;width:min(94vw,1100px,112vh);max-width:none;max-height:94vh}
+.tr-dlg::backdrop{background:#050a07d9}
+.tr-dlg img{width:100%;height:auto}
+.tr-dlg div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px}
+.tr-dlg button{font:600 15px var(--body);min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:0;cursor:pointer;flex:none}
+@media(max-width:820px){
+  .tr-head,.tr-people{grid-template-columns:minmax(0,1fr)}
+  .tr-field{height:240px}
+  .tr-field i{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+}
+@media(max-width:480px){.tr-steps button{font-size:14px;padding:6px 3px}}
+@media(prefers-reduced-motion:reduce){.tr-field i,.tr-dots button::before{transition:none!important}}
+@media print{#training,#training *{color:#000!important;background:none}.tr-gal,.tr-steps,.tr-field,.tr-note{display:none!important}}
+/* publications */
+#publications{background:#eef3f0}
+.pb-wrap{margin-top:clamp(24px,3vw,40px)}
+.pb-on{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,48px);align-items:start}
+.pb-tabs{border-top:1px solid #cbd6d0}
+.pb-wrap:not(.pb-on) .pb-tabs{display:none}
+.pb-tabs button{position:relative;display:block;width:100%;text-align:left;padding:18px 18px 18px 22px;border:0;border-bottom:1px solid #cbd6d0;background:none;color:var(--ink);font:16px/1.45 var(--body);cursor:pointer;transition:background .25s}
+.pb-tabs button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--forest);transform:scaleY(0);transition:transform .3s}
+.pb-tabs button:hover{background:#e0e9e4}
+.pb-tabs button[aria-selected=true]{background:#fff}
+.pb-tabs button[aria-selected=true]::before{transform:none}
+.pb-tabs span,.pb-tabs b,.pb-tabs small{display:block}
+.pb-tabs span{font-size:14px;color:var(--soft)}
+.pb-tabs b{font:600 23px/1.25 var(--title)}
+.pb-tabs small{font-size:15px;color:var(--soft)}
+.pb-panel{background:#fff}
+.pb-wrap:not(.pb-on) .pb-panel+.pb-panel{margin-top:24px}
+.pb-on .pb-panels{display:grid;perspective:1400px}
+.pb-on .pb-panel{grid-area:1/1;display:flex;flex-direction:column;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s,visibility 0s .4s;opacity:0;visibility:hidden;transform:translate3d(0,24px,-160px) rotateX(7deg)}
+.pb-on .pb-panel.pb-now{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pb-art{position:relative;height:clamp(230px,30vw,390px);overflow:hidden;flex:none}
+.pb-art>svg{width:100%;height:100%}
+.pb-leaf{background:#d9e6dc}
+.pb-cert{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:clamp(230px,34vw,460px);background:var(--forest);perspective:1000px;padding:18px}
+.pb-cert button{padding:0;border:0;background:none;cursor:zoom-in;height:100%;aspect-ratio:1600/900;max-width:100%;box-shadow:0 20px 40px #0007;transition:transform .25s ease-out}
+.pb-cert button:focus-visible{outline-color:var(--glow)}
+.pb-cert img{width:100%;height:100%;object-fit:contain}
+.pb-text{padding:clamp(18px,2.4vw,30px)}
+.pb-text h3{font-size:clamp(23px,2.3vw,30px);margin-top:4px}
+.pb-text p{margin-top:10px;color:var(--soft);max-width:68ch}
+.pb-text .pb-when{margin:0;color:var(--red);font-weight:600}
+.pb-dlg{margin:auto;padding:0;border:0;background:var(--night);width:min(94vw,1100px,120vh);max-width:none;max-height:94vh}
+.pb-dlg::backdrop{background:#050a07d9}
+.pb-dlg img{width:100%;height:auto}
+.pb-dlg div{display:flex;justify-content:flex-end;padding:12px 16px}
+.pb-dlg button{font:600 15px var(--body);min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:0;cursor:pointer}
+.pb-dlg button:focus-visible{outline-color:var(--glow)}
+@media(prefers-reduced-motion:no-preference){
+  .pb-now .pb-veins path{stroke-dasharray:1;animation:pb-grow 1.8s ease-out both}
+  .pb-now .pb-veins g path{animation-delay:.35s}
+  @keyframes pb-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+@media(max-width:820px){
+  .pb-on{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pb-on .pb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #cbd6d0}
+  .pb-tabs button{padding:12px 10px 14px;border-bottom:0}
+  .pb-tabs button+button{border-left:1px solid #cbd6d0}
+  .pb-tabs button::before{top:auto;width:auto;right:0;height:4px;transform:scaleX(0)}
+  .pb-tabs span,.pb-tabs small{display:none}
+  .pb-tabs b{font-size:18px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.pb-on .pb-panel,.pb-cert .pb-tilt{transform:none!important}}
+@media print{.pb-tabs,.pb-art{display:none!important}.pb-on,.pb-on .pb-panels{display:block}.pb-on .pb-panel{opacity:1;visibility:visible;transform:none}}
+
+.pb-wrap:not(.pb-go) .pb-panel{transition:none}
+.pb-cert .pb-tilt{aspect-ratio:1100/778;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-9deg))}
+.pb-map{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.pb-map img{width:100%;height:auto}
+.pb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(14px,2vw,24px) 0}
+.pb-bar p{text-align:center;font-weight:600;line-height:1.35;min-height:2.7em;display:grid;place-items:center}
+.pb-bar button{flex:none;font:600 15px var(--body);min-height:44px;padding:0 14px;background:#fff;border:1.5px solid var(--forest);color:var(--forest);cursor:pointer}
+.pb-bar button:hover{background:var(--forest);color:#fff}
+.pb-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:12px clamp(14px,2vw,24px) 0}
+.pb-thumbs button{padding:0;border:0;background:#dfe7e2;cursor:pointer;outline-offset:2px;aspect-ratio:4/3;overflow:hidden}
+.pb-thumbs img{width:100%;height:100%;object-fit:cover;opacity:.72;transition:opacity .2s}
+.pb-thumbs button:hover img,.pb-thumbs button[aria-pressed=true] img{opacity:1}
+.pb-thumbs button[aria-pressed=true]{box-shadow:0 0 0 3px var(--forest)}
+@media(max-width:600px){.pb-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}.pb-bar p{font-size:15px}}
+/* skills network */
+.sk-sec{background:radial-gradient(ellipse 60% 70% at 70% 55%,#223a2e,var(--night) 78%);color:#fff}
+.sk-lead{margin-top:14px;max-width:60ch;color:#dfe9e3}
+.sk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);margin-top:clamp(20px,2.4vw,32px);align-items:center}
+.sk-pick{display:flex;flex-wrap:wrap;gap:8px}
+.sk-pick button{font:500 15px var(--body);min-height:44px;padding:0 14px;background:none;border:1.5px solid #4a6356;color:#fff;cursor:pointer}
+.sk-pick button:hover{border-color:#fff}
+.sk-pick button[aria-pressed=true]{background:var(--glow);border-color:var(--glow);color:#1d1306}
+.sk-sec :focus-visible{outline-color:var(--glow)}
+.sk-shown{margin-top:28px;min-height:290px}
+.sk-shown h3{font-size:clamp(25px,2.4vw,32px)}
+.sk-shown p{margin-top:10px;color:#dfe9e3}
+.sk-shown ul{list-style:none;padding:0;margin-top:14px;border-top:1px solid #33493e}
+.sk-shown li{border-bottom:1px solid #33493e;padding:11px 0}
+.sk-shown b{display:block}
+.sk-shown span{color:#b9c9c0}
+.sk-lang{margin-top:18px;color:#b9c9c0;font-size:15px}
+.sk-lang b{color:#fff;margin-right:8px}
+.sk-stage canvas{display:block;width:100%;height:min(620px,76vh);min-height:440px;cursor:grab;touch-action:pan-y}
+.sk-stage canvas.sk-drag{cursor:grabbing}
+.sk-stage canvas.sk-over{cursor:pointer}
+.sk-hint{color:#a9bcb1;text-align:center;margin-top:4px}
+@media(max-width:900px){
+  .sk-grid{grid-template-columns:minmax(0,1fr)}
+  .sk-stage{order:-1}
+  .sk-stage canvas{height:clamp(340px,56vh,480px);min-height:0}
+  .sk-shown{min-height:270px;margin-top:22px}
+}
+@media print{.sk-stage,.sk-pick{display:none}.sk-sec,.sk-sec *{background:none;color:#000!important}}
+/* tree rings */
+.rg-lead{margin-top:14px;max-width:60ch;color:var(--soft)}
+.rg-live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(20px,2.4vw,32px)}
+.rg-wood svg{width:100%;max-width:560px;height:auto;margin-inline:auto;overflow:visible}
+.rg-tex,.rg-num{pointer-events:none}
+.rg-ring{cursor:pointer;opacity:.3;stroke:transparent;stroke-width:2.5;transition:opacity .25s,stroke .25s}
+.rg-has .rg-ring{opacity:.12}
+.rg-has .rg-ring.rg-on{opacity:.92;stroke:#fff}
+.rg-num{font:600 14px var(--title);fill:#3a2414;text-anchor:middle;dominant-baseline:central;transition:fill .25s}
+.rg-num.rg-on{fill:#fff;paint-order:stroke;stroke:#14211b;stroke-width:4px}
+.rg-years{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.rg-years button,.rg-key button{font:600 17px var(--title);min-height:44px;background:#fff;border:1.5px solid #cbd6d0;color:var(--ink);cursor:pointer;padding:0}
+.rg-years button:hover,.rg-key button:hover{border-color:var(--forest)}
+.rg-years button[aria-pressed=true],.rg-key button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.rg-shown{margin-top:24px;min-height:340px}
+.rg-shown h3{font-size:44px;line-height:1}
+.rg-shown ul,.rg-lists ul{list-style:none;padding:0;margin-top:12px;border-top:1px solid #cbd6d0}
+.rg-shown li{padding:10px 0;border-bottom:1px solid #cbd6d0}
+.rg-shown b,.rg-lists b{display:block;color:var(--ink)}
+.rg-shown span{color:var(--soft)}
+.rg-key{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.rg-key button{display:inline-flex;align-items:center;gap:9px;padding:0 14px;font:500 15px var(--body)}
+.rg-key i{width:13px;height:13px;border:1px solid #fff}
+.rg-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,72px);margin-top:clamp(36px,4.5vw,60px)}
+.rg-lists li{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #cbd6d0;font-size:15px;color:var(--soft)}
+.rg-lists i{font-style:normal}
+.rg-lists b{font-size:16px}
+@media(max-width:900px){
+  .rg-live{grid-template-columns:minmax(0,1fr)}
+  .rg-wood svg{max-width:460px}
+}
+@media(max-width:600px){
+  .rg-years{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rg-num{display:none}
+  .rg-shown{min-height:0}
+  .rg-lists{grid-template-columns:minmax(0,1fr)}
+}
+@media print{.rg-live{display:none}}
+/* contact */
+.end .ct{grid-template-columns:minmax(0,3fr) minmax(0,8fr);align-items:center}
+.ct img{width:100%;max-width:300px;height:auto}
+.end .btn{background:none;border-color:#fff;color:#fff;font:600 16px var(--body);cursor:pointer}
+.end .btn:hover{background:#fff;color:var(--forest)}
+.nums{background:var(--night);color:#fff;border-color:#24382e}
+.nums dt{color:#b9c9c0}.nums dl div+div,.nums dl div{border-color:#24382e!important}
+@media(max-width:1000px){.end .ct{grid-template-columns:minmax(0,1fr)}.ct img{max-width:200px}}
 </style>
 </head>
 <body>
@@ -247,7 +535,7 @@ footer{background:var(--forest);color:#d3e0d9;font-size:14px;padding-bottom:32px
   <a class="brand" href="#main">Ahnaf Sahriar</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
-    <a href="#research">Research</a><a href="#explore">Explore</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+    <a href="#research">Research</a><a href="#explore">Explore</a><a href="#experience">Experience</a><a href="#training">Training</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
   </nav>
 </div></header>
 
@@ -330,77 +618,210 @@ footer{background:var(--forest);color:#d3e0d9;font-size:14px;padding-bottom:32px
 
 <section id="experience"><div class="in">
   <h2>Experience</h2>
-  <div class="rows">
-    <article class="row"><div class="t">May 2025 – present</div><div>
-      <h3>Maps and Operations Executive, Pathao</h3><p class="o">Dhaka. Joined as Associate, Map Operations; Executive since January 2026.</p>
-      <ul><li>Curate the routes and addresses behind ride-hailing, food delivery and courier services in Bangladesh and Nepal</li><li>Added road data in Cumilla and Cox's Bazar ahead of Pathao Food's expansion there</li><li>Contribute to an internal tool for reviewing bad routes, and trained the Nepal operations team to use route tools</li><li>Write product requirement documents and measure the effect of map fixes in SQL</li></ul></div></article>
-    <article class="row"><div class="t">Nov 2023 – Feb 2025</div><div>
-      <h3>Research Assistant, SUST</h3><p class="o">Department of Forestry and Environmental Science, Sylhet</p>
-      <ul><li>Worked on a funded project on rising temperature and electricity use in urban, peri-urban and rural areas</li><li>Obtained bulk billing records from government utilities and prepared them for analysis</li><li>Extracted climate and vegetation data with Google Earth Engine, R and Python</li></ul></div></article>
-    <article class="row"><div class="t">Oct 2024 – Mar 2025</div><div>
-      <h3>Youth Facilitator, FIVDB</h3><p class="o">Building Agency of Youth in Climate Action, funded by the British Council</p>
-      <p class="d">Ran a three-day climate course for 120 young people in four groups and mentored eight local action plans. One of the teams reached the national top six.</p></div></article>
-    <article class="row"><div class="t">Jan – Feb 2024</div><div>
-      <h3>Intern, Bangladesh National Herbarium</h3><p class="o">Dhaka</p>
-      <p class="d">Identified plant specimens, prepared identification keys and digitised specimens for the virtual herbarium.</p></div></article>
+  <p class="ex-lead">I work on the roads and addresses that maps depend on, and before that on heat, electricity and plants. Choose a role to see something from it.</p>
+  <div class="ex-grid">
+    <div class="ex-roles">
+      <div class="ex-tabs" id="ex-tabs">
+        <button type="button" id="ex-t1" aria-controls="ex-p1">Pathao<span>2025 – now</span></button>
+        <button type="button" id="ex-t2" aria-controls="ex-p2">SUST<span>2023 – 25</span></button>
+        <button type="button" id="ex-t3" aria-controls="ex-p3">FIVDB<span>2024 – 25</span></button>
+        <button type="button" id="ex-t4" aria-controls="ex-p4">Herbarium<span>2024</span></button>
+      </div>
+      <article class="ex-panel" id="ex-p1" aria-labelledby="ex-t1">
+        <h3>Maps and Operations Executive, Pathao</h3>
+        <p class="ex-when">May 2025 – present, Dhaka. Joined as Associate, Map Operations; Executive since January 2026.</p>
+        <ul><li>Curate the routes and addresses behind ride-hailing, food delivery and courier services in Bangladesh and Nepal</li><li>Added road data in Cumilla and Cox's Bazar ahead of Pathao Food's expansion there</li><li>Contribute to an internal tool for reviewing bad routes, and trained the Nepal operations team to use route tools</li><li>Write product requirement documents and measure the effect of map fixes in SQL</li></ul>
+      </article>
+      <article class="ex-panel" id="ex-p2" aria-labelledby="ex-t2">
+        <h3>Research Assistant, SUST</h3>
+        <p class="ex-when">November 2023 – February 2025. Department of Forestry and Environmental Science, Sylhet.</p>
+        <ul><li>Worked on a funded project on rising temperature and electricity use in urban, peri-urban and rural areas</li><li>Obtained bulk billing records from government utilities and prepared them for analysis</li><li>Extracted climate and vegetation data with Google Earth Engine, R and Python</li></ul>
+      </article>
+      <article class="ex-panel" id="ex-p3" aria-labelledby="ex-t3">
+        <h3>Youth Facilitator, FIVDB</h3>
+        <p class="ex-when">October 2024 – March 2025. Building Agency of Youth in Climate Action, funded by the British Council.</p>
+        <p>Ran a three-day climate course for 120 young people in four groups and mentored eight local action plans. One of the teams reached the national top six.</p>
+        <p><a class="ex-link" href="#training">See photos from the training</a></p>
+      </article>
+      <article class="ex-panel" id="ex-p4" aria-labelledby="ex-t4">
+        <h3>Intern, Bangladesh National Herbarium</h3>
+        <p class="ex-when">January – February 2024, Dhaka.</p>
+        <p>Identified plant specimens, prepared identification keys and digitised specimens for the virtual herbarium.</p>
+      </article>
+    </div>
+    <div class="ex-side" id="ex-side">
+    <div class="ex-view">
+    <div class="ex-demo" id="ex-demo" hidden>
+      <h3>What one missing road does</h3>
+      <p class="ex-how">These are the real roads of Cox's Bazar. Pick any two points and the shortest route is worked out as you watch.</p>
+      <div class="ex-stage" id="ex-stage">
+        <canvas id="ex-gl" tabindex="0" role="img" aria-label="Interactive 3D road map of Cox's Bazar. Click two points to draw a route. Drag or use the left and right arrow keys to turn the map. The buttons below work without a pointer."></canvas>
+        <div class="ex-labels" id="ex-labels" aria-hidden="true"></div>
+      </div>
+      <div class="ex-read">
+        <div class="ex-num" id="ex-n0"><b id="ex-d0"></b><span>with the road missing</span></div>
+        <div class="ex-num" id="ex-n1"><b id="ex-d1"></b><span>with the road on the map</span></div>
+      </div>
+      <p class="ex-say" id="ex-say" role="status"></p>
+      <div class="ex-bar"><button class="ex-main" type="button" id="ex-toggle">Add the missing road</button><button type="button" id="ex-other">Try another trip</button><button type="button" id="ex-reset">Start over</button></div>
+      <p class="fine ex-src">A demonstration on public OpenStreetMap data, not Pathao's data or routing engine. It measures distance only and ignores one-way rules. Road data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
+    </div>
+    </div>
+    <div class="ex-view">
+      <h3>One city, three layers</h3>
+      <p class="ex-how">The land around Sylhet city, as satellites see it. Heat and vegetation layers like these were matched with electricity records. Choose a strip to open it.</p>
+      <div class="ex-maps" id="ex-maps"><button type="button"><img src="assets/study-satellite.webp" width="1120" height="736" loading="lazy" alt="Satellite view: Sylhet city in grey, with a forested ridge to the north-east"><span>Satellite</span></button><button type="button"><img src="assets/study-temperature.webp" width="1120" height="736" loading="lazy" alt="Surface temperature of the same area: the forested ridge is coolest"><span>Surface heat</span></button><button type="button"><img src="assets/study-canopy.webp" width="1120" height="736" loading="lazy" alt="Tree canopy of the same area, densest on the ridge"><span>Tree canopy</span></button></div>
+      <p class="ex-say">The forested ridge north-east of the city stands out twice: dense in the canopy layer, cool in the heat layer.</p>
+      <p class="fine ex-src">Redrawn from public data for this page: Sentinel-2, Landsat 8, and Meta and World Resources Institute canopy height.</p>
+    </div>
+    <div class="ex-view">
+      <h3>In the room, and outside it</h3>
+      <p class="ex-how">Sessions with the project's young participants in Sylhet. Choose a photo.</p>
+      <figure class="ex-photo"><img id="ex-shot" src="assets/li-training-6.webp" width="1016" height="762" loading="lazy" alt="Ahnaf Sahriar speaking beside a British Council and FIVDB banner"></figure>
+      <div class="ex-shots" id="ex-shots"><button type="button"><img src="assets/li-training-6.webp" width="1016" height="762" loading="lazy" alt="Ahnaf Sahriar speaking beside a British Council and FIVDB banner"></button><button type="button"><img src="assets/li-training-1.webp" width="1016" height="762" loading="lazy" alt="Ahnaf Sahriar speaking to a seated class"></button><button type="button"><img src="assets/li-training-2.webp" width="1016" height="762" loading="lazy" alt="Participants presenting a hand-drawn plan"></button><button type="button"><img src="assets/li-training-5.webp" width="1016" height="762" loading="lazy" alt="A discussion circle on a covered terrace"></button></div>
+    </div>
+    <div class="ex-view" id="ex-key">
+      <h3>Naming and scanning pressed plants</h3>
+      <div class="ex-herb"><figure style="flex:0.749"><img src="assets/li-herbarium-id.webp" width="740" height="988" loading="lazy" alt="Ahnaf Sahriar holding a pressed leaf specimen beside a scanner and entering its details on a computer"><figcaption>Identifying a pressed specimen and recording it</figcaption></figure><figure style="flex:1.439"><img src="assets/li-herbarium-scan.webp" width="1036" height="720" loading="lazy" alt="Three interns at a large scanner, with sheets of pressed leaves stacked on the desk"><figcaption>Scanning specimen sheets for the virtual herbarium</figcaption></figure></div>
+      <h3 class="ex-h2">Try an identification key</h3>
+      <p class="ex-how">A key names a plant through a series of either-or choices. Think of one of six common trees and follow its leaves.</p>
+      <div class="ex-kbox"><p class="ex-kstep" id="ex-kstep"></p><p class="ex-kq" id="ex-kq" aria-live="polite"></p><div class="ex-kopt" id="ex-kopt"></div></div>
+      <div class="ex-bar"><button type="button" id="ex-kback">Back</button><button type="button" id="ex-kre">Start again</button></div>
+      <p class="fine ex-src">A small example made for this page, not a key from the herbarium. Mango, jackfruit, teak, red silk cotton, neem and flame tree are included.</p>
+    </div>
+    </div>
   </div>
 </div></section>
 
-<section id="publications" class="tint"><div class="in">
-  <h2>Publications and presentations</h2>
-  <div class="rows">
-    <article class="row"><div class="t st">In preparation</div><div><h3>Energy saving potential of urban green spaces: the interplay between electricity consumption, vegetation and climate</h3><p class="o">Sahriar, A., Saimun, M. S. R., Esperon-Rodriguez, M. &amp; Sharmin, M. Journal manuscript.</p></div></article>
-    <article class="row"><div class="t">November 2024</div><div><h3>Assessing the impact of changing temperature on electricity demand: a comparative analysis of urban and rural environment</h3><p class="o">Paper presented at the 2nd South Asian Climate Conference, Dhaka. <a href="https://cpe-bd.org/2nd-south-asian-conference-proceedings/" target="_blank" rel="noopener">Conference proceedings</a></p></div></article>
-    <article class="row"><div class="t">2023</div><div><h3>Forest health and leaf physiology: a multidimensional approach</h3><p class="o">Poster, Shahjalal University of Science and Technology</p></div></article>
+<section id="training" aria-labelledby="tr-title"><div class="in">
+  <div class="tr-head">
+    <h2 id="tr-title">Training young people for climate action</h2>
+    <p>As a youth facilitator at FIVDB in Sylhet, I ran a three-day climate course for the project Building Agency of Youth in Climate Action, funded by the British Council.</p>
   </div>
-</div></section>
+</div>
+<div class="tr-gal" id="tr-gal" role="group" aria-roledescription="carousel" aria-label="Photos from the climate action project">
+  <div class="tr-stage" id="tr-stage">
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Participants sitting in a circle on a covered terrace with trees behind, facing two speakers."><img src="assets/li-training-5.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Participants sitting in a circle on a covered terrace with trees behind, facing two speakers."></button><figcaption>Gender awareness discussion, held outdoors</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Ahnaf Sahriar speaking at the front of a classroom to seated participants, seen from behind."><img src="assets/li-training-1.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Ahnaf Sahriar speaking at the front of a classroom to seated participants, seen from behind."></button><figcaption>Discussion with Climate Action Group members</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Ahnaf Sahriar speaking beside a British Council and FIVDB banner on a red brick wall."><img src="assets/li-training-6.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Ahnaf Sahriar speaking beside a British Council and FIVDB banner on a red brick wall."></button><figcaption>Leading a gender awareness discussion</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Participants at the front of a classroom holding up a large hand-drawn plan while the others watch."><img src="assets/li-training-2.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Participants at the front of a classroom holding up a large hand-drawn plan while the others watch."></button><figcaption>Participants presenting a hand-drawn plan</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Group photo of participants and facilitators in a classroom, with a climate and youth leadership training banner behind them."><img src="assets/li-training-0.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Group photo of participants and facilitators in a classroom, with a climate and youth leadership training banner behind them."></button><figcaption>Climate and youth leadership training group</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Group photo of participants standing together in a hall."><img src="assets/li-training-3.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Group photo of participants standing together in a hall."></button><figcaption>Another group of participants</figcaption></figure>
+    <figure class="tr-fig"><button type="button" aria-label="Enlarge photo: Group photo of participants, some seated and some standing, in a yellow classroom with a project banner."><img src="assets/li-training-4.webp" width="1016" height="762" loading="lazy" decoding="async" draggable="false" alt="Group photo of participants, some seated and some standing, in a yellow classroom with a project banner."></button><figcaption>A group with the project banner</figcaption></figure>
+  </div>
+  <div class="tr-ctl">
+    <button type="button" class="tr-arrow" id="tr-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="tr-dots" id="tr-dots"></div>
+    <button type="button" class="tr-arrow" id="tr-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <p class="tr-live" id="tr-live" aria-live="polite"></p>
+</div>
+<div class="in">
+  <div class="tr-people">
+    <div class="tr-story">
+      <div class="tr-steps" id="tr-steps" role="group" aria-label="Follow the participants">
+        <button type="button" aria-pressed="true">120 people</button><button type="button" aria-pressed="false">Four groups</button><button type="button" aria-pressed="false">Eight plans</button><button type="button" aria-pressed="false">Top six</button>
+      </div>
+      <div class="tr-say" id="tr-say" aria-live="polite">
+        <div><h3>120 young people took the course</h3><p>They came from Shahjalal University of Science and Technology, Government Madan Mohon College and Umairgaon Union.</p></div>
+        <div><h3>They trained in four groups</h3><p>Each group went through the same intensive three-day course.</p></div>
+        <div><h3>I mentored eight local action plans</h3><p>Ideas included eco-zones, waste management, canals to prevent waterlogging, climate adaptation and community safety.</p></div>
+        <div><h3>One team reached the national top six</h3><p>A team from Shahjalal University of Science and Technology was selected in the national competition.</p></div>
+      </div>
+    </div>
+    <div class="tr-field" id="tr-field" aria-hidden="true"></div>
+  </div>
+  <p class="fine tr-note" id="tr-note">Each dot is one participant. The clusters show the number of groups and plans, not exact team sizes.</p>
+</div>
+<dialog class="tr-dlg" id="tr-dlg" aria-label="Enlarged photo"><img id="tr-big" alt="" width="1016" height="762"><div><p id="tr-cap"></p><button type="button" id="tr-close">Close</button></div></dialog>
+</section>
 
-<section id="skills"><div class="in">
+<section id="publications" aria-labelledby="pb-title"><div class="in">
+  <h2 id="pb-title">Publications and presentations</h2>
+  <div class="pb-wrap" id="pb-wrap">
+    <div class="pb-tabs" id="pb-tabs" role="tablist" aria-label="Publications and presentations" aria-orientation="vertical">
+      <button type="button" role="tab" id="pb-t0" aria-controls="pb-p0"><span>In preparation</span><b>Journal manuscript</b><small>Urban green spaces, electricity and climate</small></button>
+      <button type="button" role="tab" id="pb-t1" aria-controls="pb-p1"><span>November 2024</span><b>Conference paper</b><small>Changing temperature and electricity demand</small></button>
+      <button type="button" role="tab" id="pb-t2" aria-controls="pb-p2"><span>March 2023</span><b>Poster</b><small>Forest health and leaf physiology</small></button>
+    </div>
+    <div class="pb-panels">
+      <article class="pb-panel" id="pb-p0" aria-labelledby="pb-t0">
+        <button type="button" class="pb-map" data-big="assets/study-area-map.webp" aria-label="Enlarge the study area map"><img src="assets/study-area-map.webp" width="2200" height="1555" loading="lazy" decoding="async" alt="Study area map: twelve urban, peri-urban and rural sites in Sylhet Division, with Bangladesh and Sylhet city shown as insets."></button>
+        <div class="pb-text"><p class="pb-when">In preparation</p><h3>Energy saving potential of urban green spaces: the interplay between electricity consumption, vegetation and climate</h3><p>Sahriar, A., Saimun, M. S. R., Esperon-Rodriguez, M. &amp; Sharmin, M. Journal manuscript.</p></div>
+      </article>
+      <article class="pb-panel" id="pb-p1" aria-labelledby="pb-t1">
+        <div class="pb-art pb-cert" id="pb-show"><button type="button" id="pb-card" aria-label="Enlarge this picture"><img src="assets/talk-1.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Title slide"></button></div>
+        <div class="pb-bar"><button type="button" id="pb-prev" aria-label="Previous slide">Previous</button><p id="pb-cap" aria-live="polite">Title slide</p><button type="button" id="pb-next" aria-label="Next slide">Next</button></div>
+        <div class="pb-thumbs" id="pb-thumbs" role="group" aria-label="Slides and certificate"><button type="button" data-src="assets/talk-1.webp"><img src="assets/talk-1.webp" width="1600" height="900" loading="lazy" alt="Title slide"></button><button type="button" data-src="assets/talk-5.webp"><img src="assets/talk-5.webp" width="1600" height="900" loading="lazy" alt="Urban study area: Sylhet Sadar"></button><button type="button" data-src="assets/talk-6.webp"><img src="assets/talk-6.webp" width="1600" height="900" loading="lazy" alt="Rural study area: Fenchuganj"></button><button type="button" data-src="assets/talk-9.webp"><img src="assets/talk-9.webp" width="1600" height="900" loading="lazy" alt="Result: electricity use rose with temperature, more steeply in the urban area"></button><button type="button" data-src="assets/talk-12.webp"><img src="assets/talk-12.webp" width="1600" height="900" loading="lazy" alt="Result: electricity use over time, 2007 to 2022"></button><button type="button" data-src="assets/talk-10.webp"><img src="assets/talk-10.webp" width="1600" height="900" loading="lazy" alt="Result: urban land cover in 2007 and 2022"></button><button type="button" data-src="assets/talk-11.webp"><img src="assets/talk-11.webp" width="1600" height="900" loading="lazy" alt="Result: rural land cover in 2007 and 2022"></button><button type="button" data-src="assets/sacc-certificate.webp" data-cert><img src="assets/sacc-certificate.webp" width="1100" height="778" loading="lazy" alt="Certificate of participation, given to Ahnaf Sahriar for presenting the paper"></button></div>
+        <div class="pb-text"><p class="pb-when">November 2024</p><h3>Assessing the impact of changing temperature on electricity demand: a comparative analysis of urban and rural environment</h3><p>Sahriar, A. &amp; Sharmin, M. Paper presented at the 2nd South Asian Climate Conference, Dhaka. Slides and results are shown as presented in 2024; they cover two areas and use a different data period from the manuscript. <a href="https://cpe-bd.org/2nd-south-asian-conference-proceedings/" target="_blank" rel="noopener">Conference proceedings</a></p></div>
+      </article>
+      <article class="pb-panel" id="pb-p2" aria-labelledby="pb-t2">
+        <div class="pb-art pb-cert"><button type="button" class="pb-tilt pb-zoom" style="aspect-ratio:1500/1174" aria-label="Enlarge the poster certificate"><img src="assets/poster-certificate.webp" width="1500" height="1174" loading="lazy" decoding="async" alt="Certificate of participation given to Ahnaf Sahriar for a poster presentation on forests and health, International Day of Forests, 21 March 2023"></button></div>
+        <div class="pb-text"><p class="pb-when">March 2023</p><h3>Forest health and leaf physiology: a multidimensional approach</h3><p>Poster presented on the International Day of Forests, 21 March 2023, whose theme was forests and health. Shahjalal University of Science and Technology.</p></div>
+      </article>
+    </div>
+  </div>
+</div>
+<dialog class="pb-dlg" id="pb-dlg" aria-label="Enlarged picture"><img id="pb-big" alt=""><div><button type="button" id="pb-close">Close</button></div></dialog>
+</section>
+
+<section id="skills" class="sk-sec"><div class="in">
   <h2>Skills, and where I used them</h2>
-  <div class="kit"><div class="pick" id="pick" role="group" aria-label="Choose a skill"></div><div class="shown" id="shown" aria-live="polite">
-    <h3>Google Earth Engine, R, Python, QGIS, SQL, OpenStreetMap, i-Tree, scientific writing and training</h3></div></div>
+  <p class="sk-lead">Each solid dot is a skill. Each ring is a project, role or course where I put it to work.</p>
+  <div class="sk-grid">
+    <div class="sk-side">
+      <div class="sk-pick" id="sk-pick" role="group" aria-label="Choose a skill"></div>
+      <div class="sk-shown" id="sk-shown" aria-live="polite"><h3>Google Earth Engine, R, Python, QGIS and ArcGIS, SQL and BigQuery, OpenStreetMap, tree and plant science, writing, teaching and facilitation</h3></div>
+      <p class="sk-lang"><b>Languages</b> Bangla (native), English (professional)</p>
+    </div>
+    <div class="sk-stage" id="sk-stage" hidden>
+      <canvas id="sk-cv" tabindex="0" role="application" aria-label="3D network linking skills to the places they were used. Left and right arrow keys step through every item, Escape clears the choice. The skill buttons show the same information."></canvas>
+      <p class="fine sk-hint">Drag to turn it. Point at or tap any dot to follow its links.</p>
+    </div>
+  </div>
 </div></section>
-<section id="background" class="tint"><div class="in pair">
-  <div><h2>Education and honours</h2><div class="rows">
-    <article class="row"><div class="t">2022–24</div><div><h3>MSc, Forestry and Environmental Science</h3><p class="o">SUST, Sylhet. CGPA 3.90 of 4.00, with distinction</p></div></article>
-    <article class="row"><div class="t">2018–22</div><div><h3>BSc, Forestry and Environmental Science</h3><p class="o">SUST, Sylhet. CGPA 3.76 of 4.00, with distinction</p></div></article>
-    <article class="row"><div class="t">2025</div><div><h3>National Science and Technology Fellowship</h3><p class="o">Ministry of Science and Technology, Bangladesh</p></div></article>
-    <article class="row"><div class="t">2024</div><div><h3>Academic Distinction Award</h3><p class="o">SUST</p></div></article>
-  </div></div>
-  <div><h2>Training</h2><div class="rows">
-    <article class="row"><div class="t">2026</div><div><h3>AI Fluency: Framework and Foundations</h3><p class="o">Anthropic</p></div></article>
-    <article class="row"><div class="t">2025</div><div><h3>Introduction to Python Programming</h3><p class="o">Bohubrihi</p></div></article>
-    <article class="row"><div class="t">2024</div><div><h3>Natural Resource Management Data Analysis in R</h3><p class="o">Technical University of Munich, online</p></div></article>
-    <article class="row"><div class="t">2023</div><div><h3>i-Tree training on urban tree inventory</h3><p class="o">US Forest Service and USAID, online</p></div></article>
-  </div></div>
+<section id="background" class="tint"><div class="in">
+  <h2>Nine years, ring by ring</h2>
+  <p class="rg-lead">Foresters read a tree's life from its rings. This one grows from the centre, 2018, to the bark, 2026.</p>
+  <div class="rg-live" id="rg-live" hidden>
+    <div class="rg-wood"><svg id="rg-svg" viewBox="0 0 560 560" aria-hidden="true" focusable="false"></svg></div>
+    <div class="rg-side">
+      <div class="rg-years" id="rg-years" role="group" aria-label="Choose a year"></div>
+      <div class="rg-shown" id="rg-shown" aria-live="polite"></div>
+      <div class="rg-key" id="rg-key" role="group" aria-label="Show every year of a stage"></div>
+      <p class="fine">Rings are tinted by the main stage of that year. Stages overlap, so choose one to see all its years. Ring widths are decorative and measure nothing.</p>
+    </div>
+  </div>
+  <div class="rg-lists">
+    <div><h3>Education and honours</h3><ul>
+      <li><i>2022–24</i><div><b>MSc, Forestry and Environmental Science</b>SUST, Sylhet. CGPA 3.90 of 4.00, with distinction</div></li>
+      <li><i>2018–22</i><div><b>BSc, Forestry and Environmental Science</b>SUST, Sylhet. CGPA 3.76 of 4.00, with distinction</div></li>
+      <li><i>2025</i><div><b>National Science and Technology Fellowship</b>Ministry of Science and Technology, Bangladesh</div></li>
+      <li><i>2024</i><div><b>Academic Distinction Award</b>SUST</div></li>
+    </ul></div>
+    <div><h3>Training</h3><ul>
+      <li><i>2026</i><div><b>AI Fluency: Framework and Foundations</b>Anthropic</div></li>
+      <li><i>2025</i><div><b>Introduction to Python Programming</b>Bohubrihi</div></li>
+      <li><i>2024</i><div><b>Natural Resource Management Data Analysis in R</b>Technical University of Munich, online</div></li>
+      <li><i>2023</i><div><b>i-Tree training on urban tree inventory</b>US Forest Service and USAID, online</div></li>
+    </ul></div>
+  </div>
 </div></section>
 
-<section id="contact" class="end"><div class="in">
-  <div><h2>Get in touch</h2><p>I'm glad to hear about research on urban heat, green infrastructure and remote sensing, or about mapping work.</p><a class="mail" href="mailto:ahnafshahriarishtee@gmail.com">ahnafshahriarishtee@gmail.com</a></div>
-  <ul><li><a href="https://www.linkedin.com/in/ahnaf-sahriar-900b392a5/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/ahnaf-sahriar" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li></ul>
+<section id="contact" class="end"><div class="in ct">
+  <img src="assets/li-portrait.webp" width="600" height="600" loading="lazy" alt="Portrait of Ahnaf Sahriar in a blue suit and striped shirt">
+  <div><h2>Get in touch</h2><p>I'm glad to hear about research on urban heat, green infrastructure and remote sensing, or about mapping work.</p><a class="mail" href="mailto:ahnafshahriarishtee@gmail.com">ahnafshahriarishtee@gmail.com</a>
+  <div class="acts"><button class="btn" type="button" id="copyMail">Copy email</button><a class="btn" href="https://www.linkedin.com/in/ahnaf-sahriar-900b392a5/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ahnaf-sahriar" target="_blank" rel="noopener">GitHub</a></div></div>
 </div></section>
 </main>
 <footer><div class="in">© 2026 Ahnaf Sahriar, Dhaka, Bangladesh</div></footer>
 
 <script src="assets/three-0.160.0.min.js" defer></script>
 <script src="assets/terrain.js" defer></script>
+<script src="assets/sections.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const KIT=[
- ['Google Earth Engine',[['MSc thesis','Extracted vegetation index and surface temperature for twelve areas, 2009 to 2018'],['Research Assistant, SUST','Climate and vegetation data for a funded electricity study']]],
- ['R',[['MSc thesis','Linear regression and analysis of variance across settlement types'],['TUM online course, 2024','Data analysis for natural resource management'],['Climate conference, 2024','Analysis behind the paper presented in Dhaka']]],
- ['Python',[['Research Assistant, SUST','Extraction and cleaning of climate data'],['Bohubrihi, 2025','Introduction to Python Programming']]],
- ['QGIS and ArcGIS',[['MSc thesis','Study area mapping and settlement classification'],['Pathao','Checking road and address data']]],
- ['SQL and BigQuery',[['Pathao','Measuring whether a map fix changed what happened to rides']]],
- ['OpenStreetMap',[['Pathao','Road networks and routes in Bangladesh and Nepal, including Cumilla and Cox\u2019s Bazar']]],
- ['Tree and plant science',[['i-Tree training, 2023','Urban tree inventory'],['Bangladesh National Herbarium','Specimen identification, keys and digitisation'],['SUST poster, 2023','Forest health and leaf physiology']]],
- ['Writing',[['Journal manuscript','In preparation with three co-authors'],['Conference paper','South Asian Climate Conference, 2024'],['Pathao','Product requirement documents']]],
- ['Teaching and facilitation',[['FIVDB and British Council','Three-day climate course for 120 young people, eight action plans mentored'],['Pathao Nepal','Trained the operations team on route tools']]],
- ['Languages',[['Bangla','Native'],['English','Professional']]]];
-const shown=$('#shown');
-const open=i=>{$$('#pick button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));const h=document.createElement('h3'),u=document.createElement('ul');h.textContent=KIT[i][0];for(const[a,b]of KIT[i][1]){const l=document.createElement('li'),x=document.createElement('b'),y=document.createElement('span');x.textContent=a;y.textContent=b;l.append(x,y);u.append(l)}shown.replaceChildren(h,u)};
-KIT.forEach(([n],i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>open(i);$('#pick').append(b)});open(0);
 
 const nav=$('#nav'),bt=$('.burger');
 const menu=o=>{nav.classList.toggle('open',o);bt.setAttribute('aria-expanded',o);bt.textContent=o?'Close':'Menu'};
@@ -415,6 +836,10 @@ const jump=h=>{const t=h.length>1&&$(h);if(!t)return false;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('skip')||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const h=a.getAttribute('href');menu(false);if(jump(h)){e.preventDefault();if(location.hash!==h)history.pushState(null,'',h)}});
 if(location.hash)addEventListener('load',()=>jump(location.hash));
+const cm=$('#copyMail');cm.onclick=async()=>{try{await navigator.clipboard.writeText('ahnafshahriarishtee@gmail.com');cm.textContent='Copied'}catch{cm.textContent='Copy failed'}setTimeout(()=>cm.textContent='Copy email',2000)};
+// figures count up once when they come into view
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+  $$('.nums dd').forEach(d=>{const full=d.textContent,v=+full.replace(/\D/g,''),t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100)),e=1-(1-k)**3;d.textContent=k<1?Math.round(v*e).toLocaleString('en-US'):full;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>d.textContent=full,1600)})},{threshold:.4}).observe($('.nums'));
 const links=$$('#nav a'),secs=links.map(a=>$(a.getAttribute('href')));let tick=false;
 const spy=()=>{tick=false;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});spy();
